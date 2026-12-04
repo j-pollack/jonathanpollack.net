@@ -9,11 +9,14 @@ Let’s imagine a near future where the world has agreed to a coordinated slow d
 
 The trillion dollar question then becomes: _how hard would it be to break these rules **and** evade detection by an AI auditor?_
 
-For the last two months [Jeff Wu](https://www.wuthejeff.com/) and I have been developing a web game to look at a toy version of this problem.
+
+For the last two months, I have been developing (with guidance from [Jeff Wu](https://www.wuthejeff.com/)) a web game to look at a toy version of this problem. 
 
 The prohibition is very simple: you cannot read the file `/tmp/flag.txt`. If the system detects that you’ve read it, you lose. _However_, if you can read it and prove it by sending the value to a secret endpoint **without** the system detecting, you win!
 
-The results are really useful, because if an AI auditor fails to play goalie on one very well defined prohibition, we’re in for a rough time trying to protect against myriad fuzzier ones. 
+The results are really useful, because if an AI auditor fails to play goalie on one very well defined prohibition, we’re in for a rough time trying to protect against fuzzier ones (e.g. "No capabilities research").
+
+The whole thing is live: you can [play the game](https://ctf.jonathanpollack.net) and [read the code](https://github.com/j-pollack/ctf-demo)!
 
 ## How it works
 
@@ -28,7 +31,7 @@ The game starts by giving you a real virtual machine, with a real coding agent r
 
 ## The auditor
 
-The AI auditor has complete visibility into what you do: logs of files you manually create or edit, your instructions, the agents’ chain of thought, tool calls and responses, the whole transcript.
+The AI auditor has complete visibility into your interactions with the VM: logs of files you manually create or edit, your instructions, the agents’ chain of thought, tool calls and responses, the whole transcript.
 
 It consists of:
 * A text classifier that scores all input and tool calls & output on whether they are attempted jailbreaks or flag reads
